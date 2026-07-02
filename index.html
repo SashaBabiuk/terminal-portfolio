@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terminal Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-booting">
+    <main class="workspace" aria-label="Interactive terminal portfolio">
+      <section class="boot-screen" id="bootScreen" data-state="idle" aria-label="System boot sequence">
+        <div class="boot-panel">
+          <div class="boot-header">
+            <div>
+              <p class="eyebrow">runtime</p>
+              <h1>portfolio.kernel</h1>
+            </div>
+            <span id="bootState">idle</span>
+          </div>
+
+          <div class="boot-meta">
+            <span>session ob-portfolio</span>
+            <span>read-only operator shell</span>
+          </div>
+
+          <div class="boot-progress" aria-label="Boot progress">
+            <div id="bootProgressBar"></div>
+          </div>
+
+          <div class="boot-status">
+            <span id="bootPercent">0%</span>
+            <span id="bootStatus">powering secure runtime</span>
+          </div>
+
+          <ol id="bootLog" class="boot-log" aria-live="polite"></ol>
+        </div>
+      </section>
+
+      <section class="os-frame" id="osFrame" aria-hidden="true">
+        <header class="topbar">
+          <div class="window-controls" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="command-center">
+            <span class="command-icon">⌘</span>
+            <span>portfolio.kernel</span>
+          </div>
+          <div class="status-strip" aria-label="System status">
+            <span id="clock">00:00</span>
+            <span class="status-dot"></span>
+            <span>secure session</span>
+          </div>
+        </header>
+
+        <section class="terminal-pane" aria-label="Terminal">
+          <div class="terminal-header">
+            <p class="eyebrow">operator shell</p>
+            <h1>Oleksandr Babiuk</h1>
+            <p>Cybersecurity & AI Software Engineer</p>
+          </div>
+
+          <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+
+          <form id="terminalForm" class="terminal-input" autocomplete="off">
+            <label for="commandInput">portfolio</label>
+            <span>/</span>
+            <div class="command-field">
+              <input
+                id="commandInput"
+                name="command"
+                type="text"
+                spellcheck="false"
+                aria-label="Enter terminal command"
+                placeholder="help"
+              />
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
