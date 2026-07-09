@@ -29,50 +29,57 @@ const shell = {
 const commandRegistry = new Map();
 const AVAILABLE_COMMANDS = [
   "help",
-  "whoami",
-  "experience",
-  "neoversity",
-  "mission",
-  "superpower",
-  "support",
-  "future",
+  "team",
+  "oleksandr",
+  "golyaka",
+  "kovalskyi",
+  "pavlyk",
+  "yaroslavna",
+  "maranda",
+  "denis",
+  "yevhen",
   "clear",
 ];
 const COMPLETION_HINTS = {
-  neu: "neoversity",
-  sup: "support",
+  gol: "golyaka",
+  kov: "kovalskyi",
+  pav: "pavlyk",
+  yar: "yaroslavna",
+  mar: "maranda",
+  den: "denis",
+  yev: "yevhen",
 };
 const WELCOME_OUTPUT = {
   command: "welcome",
   status: "success",
-  title: "Welcome.",
+  title: "Командний термінал.",
   sections: [
     section(
       "paragraph",
-      "session",
-      "This terminal provides an interactive overview of my professional profile.\n\nInstead of navigating through a traditional portfolio, you can explore different aspects of my journey using terminal commands.\n\nType \"help\" to get started.",
+      "сесія",
+      "Тут зібрані короткі профілі нашої команди Neoversity: кібербезпека та AI.\n\nУ кожного учасника є своя сторінка, яка відкривається окремою командою.\n\nПочніть з команди \"team\".",
     ),
-    section("footer", "next", {
-      command: "whoami",
-      hint: "TAB -> autocomplete\nUp/Down -> command history",
+    section("footer", "далі", {
+      command: "team",
+      hint: "TAB -> автодоповнення\n↑↓ -> історія команд",
     }),
   ],
 };
 
 const bootSteps = [
-  { state: "initializing", percent: 12, message: "initializing portfolio.kernel", delay: 220 },
-  { state: "initializing", percent: 18, message: "mounting local session", delay: 210 },
-  { state: "loading_modules", percent: 34, message: "loading terminal interface", delay: 260 },
-  { state: "loading_modules", percent: 48, message: "loading command registry", delay: 240 },
-  { state: "loading_modules", percent: 58, message: "loading ai workbench", delay: 220 },
-  { state: "authenticating", percent: 72, message: "validating operator context", delay: 260 },
-  { state: "authenticating", percent: 82, message: "applying least-privilege session policy", delay: 240 },
-  { state: "finalizing", percent: 92, message: "syncing shell state", delay: 220 },
+  { state: "запуск", percent: 12, message: "піднімаємо team.kernel", delay: 220 },
+  { state: "запуск", percent: 18, message: "відкриваємо локальну сесію", delay: 210 },
+  { state: "модулі", percent: 34, message: "готуємо інтерфейс терміналу", delay: 260 },
+  { state: "модулі", percent: 48, message: "підключаємо реєстр команд", delay: 240 },
+  { state: "модулі", percent: 58, message: "завантажуємо профілі учасників", delay: 220 },
+  { state: "перевірка", percent: 72, message: "перевіряємо контекст перегляду", delay: 260 },
+  { state: "перевірка", percent: 82, message: "вмикаємо режим лише для читання", delay: 240 },
+  { state: "готовність", percent: 92, message: "синхронізуємо стан shell", delay: 220 },
   {
-    state: "ready",
+    state: "готово",
     percent: 100,
-    message: "Welcome to Oleksandr Babiuk Portfolio",
-    edition: "Neoversity Edition",
+    message: "Командний термінал Neoversity готовий",
+    edition: "Кібербезпека та AI",
     delay: 300,
   },
 ];
@@ -110,271 +117,334 @@ function section(type, label, content) {
   return { type, label, content };
 }
 
+const TEAM_MEMBERS = [
+  {
+    command: "oleksandr",
+    name: "Олександр Бабʼюк",
+    role: "Операційний інженер",
+    media: { type: "image", path: "avatars/oleksandr.png", label: "Фото профілю" },
+    summary:
+      "Я працюю на перетині backend-розробки, інфраструктури, деплойменту, моніторингу й безпеки систем.",
+    facts: [
+      ["фокус", "backend та інфраструктура"],
+      ["сильна сторона", "допитливість і комунікація"],
+      ["для команди", "технічний аналіз, системне мислення, DevOps-задачі"],
+    ],
+    sections: [
+      {
+        label: "Чому Neoversity",
+        lines: [
+          "Я хотів не просто слухати лекції, а бути в середовищі, де можна працювати з людьми, пробувати ідеї й рости через практику.",
+        ],
+      },
+      {
+        label: "Ціль",
+        lines: [
+          "Хочу навчитися проєктувати й доводити системи до готового для продакшну стану: від архітектури й розробки до деплойменту та підтримки.",
+        ],
+      },
+      {
+        label: "Для команди",
+        lines: [
+          "Я можу брати на себе технічний аналіз, backend/DevOps-напрям і допомагати перетворювати експерименти на практичні рішення.",
+        ],
+      },
+    ],
+  },
+  {
+    command: "golyaka",
+    name: "Олександр Голяка",
+    role: "Кібербезпека у банківській сфері",
+    media: { type: "image", path: "avatars/golyaka.png", label: "Фото профілю" },
+    summary:
+      "Я маю багаторічний практичний досвід у кібербезпеці банківської системи України.",
+    facts: [
+      ["напрям", "банківська кібербезпека"],
+      ["сильна сторона", "багатозадачність і наполегливість"],
+      ["для команди", "практичний досвід захисту систем"],
+    ],
+    sections: [
+      {
+        label: "Чому Neoversity",
+        lines: ["Я прийшов, щоб оновлювати знання, тримати руку на пульсі технологій і рухатися разом із сильним навчальним середовищем."],
+      },
+      {
+        label: "Ціль",
+        lines: ["Хочу продовжити розвиток у сфері інформаційної безпеки та перейти на вищий рівень професійної відповідальності."],
+      },
+      {
+        label: "Для команди",
+        lines: ["Я можу показати, як виглядає захист критичних фінансових систем не в теорії, а зсередини."],
+      },
+    ],
+  },
+  {
+    command: "kovalskyi",
+    name: "Юрій Ковальський",
+    role: "Інвестиційний банкінг · PhD",
+    media: { type: "image", path: "avatars/kovalskyi.png", label: "Фото профілю" },
+    summary:
+      "Я поєдную досвід інвестиційного банкінгу, M&A, корпоративного управління та стратегічного розвитку.",
+    facts: [
+      ["напрям", "фінанси та управління"],
+      ["сильна сторона", "стратегічне мислення"],
+      ["для команди", "ризики, продукт, глобальний ринок"],
+    ],
+    sections: [
+      {
+        label: "Досвід",
+        lines: [
+          "Мій досвід — інвестиційний банкінг і приватний капітал, структуризація угод та керівні ролі в різних галузях.",
+        ],
+      },
+      {
+        label: "Ціль",
+        lines: [
+          "Хочу створювати AI-продукти й рішення з кібербезпеки, які можуть працювати на глобальному ринку.",
+          "Мій карʼєрний вектор: CISO / CDO / керівна роль у tech-продукті.",
+        ],
+      },
+      {
+        label: "Для команди",
+        lines: ["Я можу принести команді інвест-аналіз, ризик-менеджмент, продуктовий підхід і розуміння міжнародних ринків."],
+      },
+    ],
+  },
+  {
+    command: "pavlyk",
+    name: "Олексій Павлик",
+    role: "Архітектор ІТ-безпеки · OTP Bank",
+    media: { type: "image", path: "avatars/pavlyk.png", label: "Фото профілю" },
+    summary:
+      "Я архітектор ІТ-безпеки з понад 20 роками досвіду у проєктуванні та впровадженні архітектур кібербезпеки.",
+    facts: [
+      ["напрям", "архітектура безпеки"],
+      ["сильна сторона", "практик і архітектор"],
+      ["для команди", "NGFW, cloud security, SIEM, лідерство в ІБ"],
+    ],
+    sections: [
+      {
+        label: "Сфера",
+        lines: ["Моя сфера — Palo Alto Networks NGFW, AWS/Azure, EDR/XDR, anti-DDoS, cloud migrations та управління ІБ."],
+      },
+      {
+        label: "Чому Neoversity",
+        lines: ["Я прийшов, щоб поглибити знання в Cybersecurity та AI і застосовувати їх для захисту сучасних систем."],
+      },
+      {
+        label: "Ціль",
+        lines: ["Хочу розвиватися до ролі CISO або Global Security Leader з фокусом на AI-керовані архітектури кібербезпеки."],
+      },
+    ],
+  },
+  {
+    command: "yaroslavna",
+    name: "Ярославна Яхонтова",
+    role: "Математика · OSINT",
+    media: { type: "image", path: "avatars/yaroslavna.png", label: "Фото профілю" },
+    summary:
+      "Я репетиторка з математики, дослідниця OSINT і людина з чітким інтересом до наступальної безпеки.",
+    facts: [
+      ["напрям", "математика та OSINT"],
+      ["сильна сторона", "допитливість і системність"],
+      ["для команди", "дослідження, пояснення, структура"],
+    ],
+    sections: [
+      {
+        label: "Досвід",
+        lines: [
+          "Я працюю з учнями за польською шкільною програмою та люблю пояснювати складні теми простими словами.",
+        ],
+      },
+      {
+        label: "Чому Neoversity",
+        lines: ["Мене привабила сильна спільнота, реальні проєкти й можливість поєднати освіту, технології та кібербезпеку."],
+      },
+      {
+        label: "Ціль",
+        lines: ["Хочу розвиватися в наступальній безпеці, зокрема Red Team, і водночас продовжувати освітні ініціативи."],
+      },
+    ],
+  },
+  {
+    command: "maranda",
+    name: "Олексій Маранда",
+    role: "Старший дата-інженер · EPAM",
+    media: { type: "image", path: "avatars/maranda.png", label: "Фото профілю" },
+    summary:
+      "Я понад 30 років в IT: дата-платформи, DWH, ETL/ELT, Business Intelligence, gaming та gambling домени.",
+    facts: [
+      ["напрям", "data engineering"],
+      ["сильна сторона", "аналітика як основа рішень"],
+      ["для команди", "DWH, Data Lakes, BI, реальні бізнес-кейси"],
+    ],
+    sections: [
+      {
+        label: "Сфера",
+        lines: ["Моя сфера — бази даних і сховища, ETL/ELT-пайплайни, трансформація даних і BI для рівня керівництва."],
+      },
+      {
+        label: "Чому Neoversity",
+        lines: ["Для мене це логічний наступний крок: від data-платформ до захисту та AI-систем."],
+      },
+      {
+        label: "Для команди",
+        lines: ["Я можу ділитися підходами до трансформації даних, архітектури DWH/Data Lakes і BI як інструменту рішень."],
+      },
+    ],
+  },
+  {
+    command: "denis",
+    name: "Denis",
+    role: "Інженер-електрик",
+    media: { type: "image", path: "avatars/denis.png", label: "Фото профілю" },
+    summary:
+      "Я інженер-електрик, який прийшов у кібербезпеку з чітким фокусом на міжнародну карʼєру.",
+    facts: [
+      ["напрям", "електроінженерія"],
+      ["сильна сторона", "вміння йти до цілі"],
+      ["для команди", "підтримка та інженерний погляд"],
+    ],
+    sections: [
+      {
+        label: "Чому Neoversity",
+        lines: ["Я прийшов, щоб отримати нормальну базу: і теорію, і практичні навички з кібербезпеки та AI."],
+      },
+      {
+        label: "Ціль",
+        lines: ["Хочу працювати в Mandiant або Palantir Technologies."],
+      },
+      {
+        label: "Для команди",
+        lines: ["Я можу дати команді підтримку, прямолінійний інженерний погляд і вміння рухатися до конкретного результату."],
+      },
+    ],
+  },
+  {
+    command: "yevhen",
+    name: "Євген",
+    role: "Веб-розробник",
+    media: { type: "image", path: "avatars/yevhen.png", label: "Фото профілю" },
+    summary:
+      "Я поєдную фінансовий досвід, веб-розробку, інтерес до кіберзахисту й стратегічний погляд на задачі.",
+    facts: [
+      ["напрям", "фінанси та веб-розробка"],
+      ["сильна сторона", "стратегічність і витримка"],
+      ["для команди", "фокус, доведення до результату, практичний напрям"],
+    ],
+    sections: [
+      {
+        label: "Сфера",
+        lines: ["Мій досвід — 20 років у фінансах, 5 років у веб-розробці та задачі, дотичні до інформаційної безпеки."],
+      },
+      {
+        label: "Чому Neoversity",
+        lines: ["Я обрав системний шлях до потрібних знань замість хаотичного самонавчання."],
+      },
+      {
+        label: "Ціль",
+        lines: [
+          "Хочу закрити прогалини з кіберзахисту, вирости в практичній ефективності та працювати над змістовними проєктами.",
+        ],
+      },
+    ],
+  },
+];
+
+function getNextMemberCommand(command) {
+  const index = TEAM_MEMBERS.findIndex((member) => member.command === command);
+  return TEAM_MEMBERS[index + 1]?.command || "team";
+}
+
+function createMemberOutput(member) {
+  return {
+    command: member.command,
+    status: "success",
+    title: member.name,
+    sections: [
+      section("member", "profile", member),
+      section("footer", "далі", {
+        command: getNextMemberCommand(member.command),
+        hint: "TAB -> автодоповнення\n↑↓ -> історія команд",
+      }),
+    ],
+  };
+}
+
+const memberCommands = TEAM_MEMBERS.map((member) =>
+  createCommand({
+    id: member.command,
+    description: `Сторінка учасника: ${member.name}.`,
+    category: "member",
+    execute() {
+      return createMemberOutput(member);
+    },
+  }),
+);
+
 const commandModules = [
   createCommand({
-    id: "whoami",
-    description: "Show identity, role, and engineering mindset.",
-    category: "identity",
+    id: "team",
+    description: "Показати команду та список сторінок учасників.",
+    category: "team",
     execute() {
       return {
-        command: "whoami",
+        command: "team",
         status: "success",
-        title: "Oleksandr Babiuk",
-        sections: [
-          section("profile", "profile", {
-            image: "ava.jpg",
-            initials: "OB",
-            name: "Oleksandr Babiuk",
-            role: "Cybersecurity & AI | Software Engineer",
-            paragraphs: [
-              "Engineer, researcher, and backend developer with a strong interest in building reliable systems and understanding how they work under the hood.",
-              "I enjoy solving complex technical problems, exploring modern technologies, and connecting software engineering with cybersecurity and AI.",
-              "My curiosity usually pushes me beyond writing code - I want to understand the complete lifecycle of a system, from architecture and infrastructure to deployment and security.",
-            ],
-          }),
-          section(
-            "footer",
-            "next",
-            {
-              command: "experience",
-              hint: "TAB -> autocomplete\nUp/Down -> command history",
-            },
-          ),
-        ],
-      };
-    },
-  }),
-  createCommand({
-    id: "experience",
-    description: "Show a timeline-based engineering summary.",
-    category: "career",
-    execute() {
-      return {
-        command: "experience",
-        status: "success",
-        title: "Professional Experience",
-        sections: [
-          section("timeline", "timeline", [
-            {
-              period: "2025",
-              role: "Backend Developer",
-              organization: "WinWinTravel",
-              summary: "Developing backend services and working on scalable application logic.",
-            },
-            {
-              period: "2025",
-              role: "System Administrator",
-              organization: "Fin Plus Plus",
-              summary:
-                "Maintaining infrastructure, solving production issues, improving system stability, and supporting business operations.",
-            },
-            {
-              period: "2024-2025",
-              role: "Java Backend Developer",
-              organization: "OCEIS",
-              summary:
-                "Worked with Java and modern backend technologies while gaining practical experience in software engineering and distributed systems.",
-            },
-          ]),
-          section(
-            "note",
-            "direction",
-            "Throughout my journey, I've become increasingly interested in the intersection of backend engineering, infrastructure, cybersecurity, and AI.",
-          ),
-          section("footer", "next", {
-            command: "neoversity",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
-          }),
-        ],
-      };
-    },
-  }),
-  createCommand({
-    id: "neoversity",
-    description: "Explain motivation for joining Neoversity.",
-    category: "product",
-    execute() {
-      return {
-        command: "neoversity",
-        status: "success",
-        title: "Why Neoversity?",
+        title: "Команда Neoversity: кібербезпека та AI",
         sections: [
           section(
             "paragraph",
-            "motivation",
-            "I joined Neoversity because I wanted something beyond traditional education.\n\nMy goal wasn't just to watch lectures - it was to work alongside motivated people, exchange ideas, build practical engineering skills, and explore technologies that are shaping the future.\n\nFor me, Neoversity is an opportunity to grow through collaboration, real projects, and continuous learning.",
+            "огляд",
+            "У нас різний досвід, але спільний напрям: кібербезпека, AI, інженерна практика й робота в команді.",
           ),
-          section("footer", "next", {
-            command: "mission",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
+          section("team", "учасники", TEAM_MEMBERS),
+          section("list", "що покриваємо разом", [
+            "Стратегія, ризики й продуктовий погляд",
+            "Банківська кібербезпека та практика захисту",
+            "Архітектура безпеки й захист хмарних систем",
+            "OSINT, математика та напрям наступальної безпеки",
+            "Data engineering, DWH, ETL/ELT і BI",
+            "Операційна інженерія, backend, інфраструктура та web-розробка",
+          ]),
+          section("footer", "далі", {
+            command: "oleksandr",
+            hint: "TAB -> автодоповнення\n↑↓ -> історія команд",
           }),
         ],
       };
     },
   }),
-  createCommand({
-    id: "mission",
-    description: "Show long-term engineering goals.",
-    category: "identity",
-    execute() {
-      return {
-        command: "mission",
-        status: "success",
-        title: "Current Mission",
-        sections: [
-          section(
-            "paragraph",
-            "focus",
-            "Strengthen my engineering mindset and develop a deeper understanding of modern software systems.",
-          ),
-          section("list", "current goals", [
-            "Build secure and scalable software.",
-            "Expand my knowledge in cybersecurity.",
-            "Master the complete engineering lifecycle: Architecture -> Development -> Deployment -> Security.",
-            "Create my own AI assistant powered by RAG and modern LLMs that understands my knowledge and communicates in my personal style.",
-          ]),
-          section(
-            "note",
-            "long term",
-            "Long-term, I want to become an engineer capable of designing and delivering complete production-ready systems.",
-          ),
-          section("footer", "next", {
-            command: "superpower",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
-          }),
-        ],
-      };
-    },
-  }),
-  createCommand({
-    id: "superpower",
-    description: "List personal strengths as engineering traits.",
-    category: "identity",
-    execute() {
-      return {
-        command: "superpower",
-        status: "success",
-        title: "Superpower",
-        sections: [
-          section("paragraph", "core", "Curiosity."),
-          section("paragraph", "description", [
-            "If something catches my attention, I don't stop at learning how to use it - I want to understand how it works internally.",
-            "I enjoy discussing ideas, helping people solve technical problems, and exploring completely different areas of technology.",
-            "I'm energetic, approachable, and always open for a conversation.",
-            "Many of my best ideas begin as crazy experiments that eventually turn into practical solutions.",
-          ]),
-          section("footer", "next", {
-            command: "support",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
-          }),
-        ],
-      };
-    },
-  }),
-  createCommand({
-    id: "support",
-    description: "Show abstract engineering capabilities.",
-    category: "network",
-    execute() {
-      return {
-        command: "support",
-        status: "success",
-        title: "How I Can Help",
-        sections: [
-          section("list", "Software Engineering", [
-            "Backend development",
-            "Engineering best practices",
-            "System architecture discussions",
-          ]),
-          section("list", "DevOps & Infrastructure", [
-            "Deployment workflows",
-            "Infrastructure thinking",
-            "Production mindset",
-          ]),
-          section("list", "Cybersecurity", [
-            "Security-first thinking",
-            "System hardening concepts",
-            "Understanding attack surfaces",
-          ]),
-          section("list", "Artificial Intelligence", [
-            "AI integration ideas",
-            "RAG system discussions",
-            "LLM application concepts",
-          ]),
-          section("list", "Collaboration", [
-            "Technical discussions",
-            "Code reviews",
-            "Brainstorming ideas",
-            "Sharing engineering experience",
-          ]),
-          section(
-            "note",
-            "open channel",
-            "If you're working on an interesting idea, I'm always happy to discuss it.",
-          ),
-          section("footer", "next", {
-            command: "future",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
-          }),
-        ],
-      };
-    },
-  }),
-  createCommand({
-    id: "future",
-    description: "Show career growth vision.",
-    category: "strategy",
-    execute() {
-      return {
-        command: "future",
-        status: "success",
-        title: "Future Vision",
-        sections: [
-          section(
-            "paragraph",
-            "vision",
-            "I see myself as a software engineer who combines technical leadership with a deep understanding of complex systems.\n\nI want to design scalable products, lead engineering teams, and build software where reliability, security, and intelligent automation work together.\n\nMy goal is not simply to write code, but to create systems that solve real-world problems and continue improving over time.",
-          ),
-          section(
-            "footer",
-            "end",
-            {
-              command: null,
-              text:
-                "You've reached the end of my portfolio.\n\nFeel free to explore any section again.\n\nType any command to continue\nor type \"help\" to see all available commands.\n\nThank you for visiting.",
-            },
-          ),
-        ],
-      };
-    },
-  }),
+  ...memberCommands,
   createCommand({
     id: "help",
-    description: "List available commands from the registry.",
+    description: "Показати доступні команди.",
     category: "system",
     execute() {
       return {
         command: "help",
         status: "success",
-        title: "Available Commands",
+        title: "Доступні команди",
         sections: [
           section(
             "table",
-            "available",
+            "список",
             [
-              ["whoami", "Display profile information"],
-              ["experience", "Professional background"],
-              ["neoversity", "Why I joined Neoversity"],
-              ["mission", "Current goals"],
-              ["superpower", "Personal strengths"],
-              ["support", "How I can help others"],
-              ["future", "Career vision"],
-              ["clear", "Clear terminal"],
+              ["team", "Огляд команди та список сторінок"],
+              ["oleksandr", "Олександр Бабʼюк"],
+              ["golyaka", "Олександр Голяка"],
+              ["kovalskyi", "Юрій Ковальський"],
+              ["pavlyk", "Олексій Павлик"],
+              ["yaroslavna", "Ярославна Яхонтова"],
+              ["maranda", "Олексій Маранда"],
+              ["denis", "Denis"],
+              ["yevhen", "Євген"],
+              ["clear", "Очистити термінал"],
             ],
           ),
-          section("footer", "next", {
-            command: "whoami",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
+          section("footer", "далі", {
+            command: "team",
+            hint: "TAB -> автодоповнення\n↑↓ -> історія команд",
           }),
         ],
       };
@@ -382,25 +452,25 @@ const commandModules = [
   }),
   createCommand({
     id: "clear",
-    description: "Reset terminal state.",
+    description: "Очистити поточний вивід.",
     category: "system",
     execute() {
       return {
         command: "clear",
         status: "empty",
         action: "clear_output",
-        title: "clear",
+        title: "Очищено",
         sections: [
-          section("paragraph", "state", "output cleared\nshell ready"),
-          section("facts", "runtime", [
-            ["state", "ready"],
-            ["mode", "single output"],
-            ["history", "recall retained"],
-            ["cursor", "active"],
+          section("paragraph", "стан", "Вивід очищено.\nТермінал готовий до наступної команди."),
+          section("facts", "сесія", [
+            ["стан", "готовий"],
+            ["режим", "один активний вивід"],
+            ["історія", "збережена"],
+            ["курсор", "активний"],
           ]),
-          section("footer", "next", {
-            command: "whoami",
-            hint: "TAB -> autocomplete\nUp/Down -> command history",
+          section("footer", "далі", {
+            command: "team",
+            hint: "TAB -> автодоповнення\n↑↓ -> історія команд",
           }),
         ],
       };
@@ -515,12 +585,12 @@ function createErrorOutput(commandName) {
   return {
     command: commandName,
     status: "error",
-    title: "Command not found.",
+    title: "Команду не знайдено.",
     sections: [
       section(
         "paragraph",
-        "input",
-        "Press TAB to autocomplete commands\nor type \"help\" to view available commands.",
+        "підказка",
+        "Натисніть TAB, щоб доповнити команду,\nабо введіть \"help\", щоб побачити список команд.",
       ),
     ],
   };
@@ -530,9 +600,9 @@ function createCompletionsOutput(matches) {
   return {
     command: "autocomplete",
     status: "success",
-    title: "Possible completions:",
+    title: "Можливі варіанти:",
     sections: [
-      section("list", "matches", matches),
+      section("list", "збіги", matches),
     ],
   };
 }
@@ -541,9 +611,9 @@ function createRenderErrorOutput() {
   return {
     command: "render",
     status: "error",
-    title: "render error",
+    title: "Помилка відображення",
     sections: [
-      section("paragraph", "fallback", "output renderer recovered\nshell ready"),
+      section("paragraph", "відновлення", "Вивід відновлено.\nТермінал готовий."),
     ],
   };
 }
@@ -553,9 +623,9 @@ function normalizeCommandOutput(commandName, commandOutput) {
     return {
       command: commandName,
       status: "error",
-      title: "command error",
+      title: "Помилка команди",
       sections: [
-        section("paragraph", "invalid output", `command returned invalid output: ${commandName}`),
+        section("paragraph", "вивід", `Команда повернула некоректний вивід: ${commandName}`),
       ],
     };
   }
@@ -587,9 +657,9 @@ function executeCommand(parsedInput) {
     commandOutput = {
       command: parsedInput.command,
       status: "error",
-      title: "command error",
+      title: "Помилка команди",
       sections: [
-        section("paragraph", "execution failed", `command failed: ${parsedInput.command}\nshell recovered`),
+        section("paragraph", "виконання", `Команда не виконалась: ${parsedInput.command}\nТермінал відновлено.`),
       ],
     };
   }
@@ -601,7 +671,86 @@ function executeCommand(parsedInput) {
 }
 
 function renderSection(sectionData) {
-  const label = `<div class="section-label">${escapeHtml(sectionData.label || "output")}</div>`;
+  const label = `<div class="section-label">${escapeHtml(sectionData.label || "вивід")}</div>`;
+
+  if (sectionData.type === "team" && Array.isArray(sectionData.content)) {
+    return `
+      <section class="output-section">
+        ${label}
+        <div class="team-grid">${sectionData.content
+          .map(
+            (member) => `
+              <div class="team-card">
+                ${
+                  member.media?.type === "image"
+                    ? `<img src="${escapeHtml(member.media.path)}" alt="Фото: ${escapeHtml(member.name)}" loading="lazy" onerror="this.hidden=true" />`
+                    : `<span class="team-avatar-fallback">${escapeHtml(member.name.slice(0, 2))}</span>`
+                }
+                <div>
+                  <strong>${escapeHtml(member.command)}</strong>
+                  <span>${escapeHtml(member.name)}</span>
+                  <p>${escapeHtml(member.role)}</p>
+                </div>
+              </div>
+            `,
+          )
+          .join("")}</div>
+      </section>
+    `;
+  }
+
+  if (sectionData.type === "member" && sectionData.content) {
+    const member = sectionData.content;
+    const sections = Array.isArray(member.sections) ? member.sections : [];
+    const facts = Array.isArray(member.facts) ? member.facts : [];
+    const media = member.media;
+    const mediaMarkup = media
+      ? media.type === "image"
+        ? `
+          <div class="member-media">
+            <img src="${escapeHtml(media.path)}" alt="Матеріал профілю: ${escapeHtml(member.name)}" loading="lazy" onerror="this.hidden=true" />
+          </div>
+        `
+        : `
+          <div class="member-media member-document">
+            <span>${escapeHtml(media.label || "Документ")}</span>
+            <strong>${escapeHtml(media.path)}</strong>
+            <a href="${escapeHtml(media.path)}" target="_blank" rel="noopener">відкрити файл</a>
+          </div>
+        `
+      : `
+        <div class="member-media member-initials" aria-label="${escapeHtml(member.name)} initials">
+          <span>${escapeHtml(member.name.slice(0, 2))}</span>
+        </div>
+      `;
+
+    return `
+      <section class="output-section member-section">
+        ${mediaMarkup}
+        <div class="member-copy">
+          <strong>${escapeHtml(member.name)}</strong>
+          <span>${escapeHtml(member.role)}</span>
+          <p>${escapeHtml(member.summary)}</p>
+          <div class="member-facts">${facts
+            .map(
+              ([key, value]) =>
+                `<div><span>${escapeHtml(key)}</span><strong>${escapeHtml(value)}</strong></div>`,
+            )
+            .join("")}</div>
+          ${sections
+            .map(
+              (item) => `
+                <div class="member-subsection">
+                  <div class="section-label">${escapeHtml(item.label)}</div>
+                  ${(item.lines || []).map((line) => `<p>${escapeHtml(line)}</p>`).join("")}
+                </div>
+              `,
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
 
   if (sectionData.type === "profile" && sectionData.content) {
     const content = sectionData.content;
@@ -610,11 +759,11 @@ function renderSection(sectionData) {
     return `
       <section class="output-section profile-section">
         <div class="profile-photo" aria-label="Profile photo">
-          <img src="${escapeHtml(content.image)}" alt="Oleksandr Babiuk profile photo" onerror="this.hidden=true" />
+          <img src="${escapeHtml(content.image)}" alt="Профільне зображення" onerror="this.hidden=true" />
           <span>${escapeHtml(content.initials || "OB")}</span>
         </div>
         <div class="profile-copy">
-          <strong>${escapeHtml(content.name || "Oleksandr Babiuk")}</strong>
+          <strong>${escapeHtml(content.name || "Профіль")}</strong>
           <span>${escapeHtml(content.role)}</span>
           ${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
         </div>
@@ -695,7 +844,7 @@ function renderSection(sectionData) {
   if (sectionData.type === "footer") {
     const content = sectionData.content || {};
     const body = content.text
-      || `Next\n\n> ${content.command}\n\n${content.hint || "TAB -> autocomplete\nUp/Down -> command history"}`;
+      || `Далі\n\n> ${content.command}\n\n${content.hint || "TAB -> автодоповнення\n↑↓ -> історія команд"}`;
 
     return `
       <section class="output-section footer-section">
@@ -723,7 +872,7 @@ function buildOutput(command, commandOutput) {
 
   return `
     <article class="entry command-${escapeHtml(command)} is-entering">
-      <div class="prompt-line"><strong>portfolio</strong> / ${escapeHtml(command)}</div>
+      <div class="prompt-line"><strong>team</strong> / ${escapeHtml(command)}</div>
       <div class="output-block${isError ? " is-error" : ""}">
         <h2>${escapeHtml(normalizedOutput.title)}</h2>
         ${sections}
@@ -749,12 +898,12 @@ function replaceOutput(command, commandOutput) {
       commandOutput = createRenderErrorOutput();
       output.innerHTML = `
         <article class="entry">
-          <div class="prompt-line"><strong>portfolio</strong> / render</div>
+          <div class="prompt-line"><strong>team</strong> / render</div>
           <div class="output-block is-error">
-            <h2>render error</h2>
+            <h2>Помилка відображення</h2>
             <section class="output-section">
-              <div class="section-label">fallback</div>
-              <div class="output-body">output renderer recovered\nshell ready</div>
+              <div class="section-label">відновлення</div>
+              <div class="output-body">Вивід відновлено.\nТермінал готовий.</div>
             </section>
           </div>
         </article>
@@ -835,9 +984,9 @@ function completeBoot() {
 function startBootSequence() {
   setInputLocked(true);
   setBootStep({
-    state: "idle",
+    state: "очікування",
     percent: 0,
-    message: "powering secure runtime",
+    message: "запускаємо середовище",
   });
 
   let elapsed = 180;
